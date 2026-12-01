@@ -198,6 +198,30 @@
   .fcard.light .rows { color: var(--muted); }
   .fcard.light p { color: var(--text); }
   .fcard.light .rows { border-top-color: var(--line); }
+  /* OSM Business Forum: scheda larga (scena a sinistra, testo a destra) con "Coming soon" */
+  .fcard.wide { grid-column: 1 / -1; flex-direction: row; background: linear-gradient(120deg, var(--navy-2), #1F3760); border-color: rgba(246, 241, 231, .28); }
+  .fcard.wide .scene { flex: 0 0 52%; height: auto; min-height: 300px; border-bottom: 0; border-right: 1px solid rgba(246, 241, 231, .12); align-items: center; }
+  .fcard.wide .scene svg { max-width: 520px; height: 230px; }
+  .fcard.wide .num { left: 24px; right: auto; }
+  .fcard.wide .fbody { justify-content: center; }
+  .scene .beam { fill: #F6F1E7; opacity: .1; transform-box: view-box; transform-origin: 50% 0; }
+  .scene .beam.b1 { transform-origin: 150px 0; animation: beamL 5s ease-in-out infinite; }
+  .scene .beam.b2 { transform-origin: 370px 0; animation: beamR 5s ease-in-out infinite; }
+  @keyframes beamL { 0%, 100% { transform: rotate(-8deg); opacity: .06; } 50% { transform: rotate(10deg); opacity: .16; } }
+  @keyframes beamR { 0%, 100% { transform: rotate(8deg); opacity: .06; } 50% { transform: rotate(-10deg); opacity: .16; } }
+  .scene .speaker-h { opacity: 1; animation: none; }
+  .scene .crowd .head { animation-duration: 2.8s; }
+  .scene .crowd .head:nth-child(odd) { animation-delay: .4s; } .scene .crowd .head:nth-child(3n) { animation-delay: 1.2s; } .scene .crowd .head:nth-child(5n) { animation-delay: 1.9s; }
+  .soon { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--navy); background: var(--ivory); padding: 8px 14px; position: relative; overflow: hidden; }
+  .soon i { width: 8px; height: 8px; border-radius: 50%; background: #E0565B; animation: livePulse 1.4s ease-in-out infinite; }
+  .soon::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .8), transparent); transform: skewX(-20deg); animation: soonSweep 3.5s ease-in-out infinite; }
+  @keyframes soonSweep { 0% { left: -60%; } 50%, 100% { left: 140%; } }
+  @media (max-width: 1080px) {
+    .fcard.wide { flex-direction: column; }
+    .fcard.wide .scene { flex: none; min-height: 0; height: 230px; border-right: 0; border-bottom: 1px solid rgba(246, 241, 231, .12); }
+    .fcard.wide .num { left: auto; right: 24px; }
+  }
+  @media (max-width: 640px) { .fcard.wide .scene { height: 190px; } .fcard.wide .scene svg { height: 180px; } }
   /* scene animate dei formati */
   .scene .ln { fill: none; stroke: #F6F1E7; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .scene .soft { opacity: .35; }
@@ -565,6 +589,7 @@
       <a href="#calendario" id="nav-cal" hidden>Calendario</a>
       <a href="#team">Il Team</a>
       <a href="#club-territorio">I Club</a>
+      <a href="https://osm-business-club.github.io/osm-business-club-bologna/business-show-ai.html">Business Show</a>
       <a href="#contatti">Contatti</a>
       <a class="btn btn-dark" href="#iscriviti">Richiedi il tuo posto</a>
     </nav>
@@ -683,7 +708,7 @@
     <span class="orb o2" aria-hidden="true"></span>
     <div class="wrap">
       <p class="eyebrow">I formati</p>
-      <h2>Quattro modi di vivere il Club.</h2>
+      <h2>Cinque modi di vivere il Club.</h2>
       <p class="lead">Ogni incontro ha uno scopo diverso: dalla formazione in sala al confronto riservato a pochi.</p>
       <div class="fgrid">
         <article class="fcard">
@@ -763,6 +788,32 @@
             <h3>Community WhatsApp</h3>
             <p>Il gruppo WhatsApp del Club: aggiornamenti sui prossimi incontri, spunti e confronto tra imprenditori anche tra un evento e l'altro.</p>
             <div class="rows"><div><span>Avvisi sui prossimi incontri</span></div><div><span>Riservata a chi partecipa agli eventi</span></div></div>
+          </div>
+        </article>
+        <article class="fcard wide">
+          <span class="num" aria-hidden="true">05</span>
+          <div class="scene" aria-hidden="true">
+            <!-- conferenza: palco con relatore, fari che si muovono, platea piena -->
+            <svg viewBox="0 0 520 230">
+              <path class="beam b1" d="M150 0 L210 150 L250 150 Z"/>
+              <path class="beam b2" d="M370 0 L270 150 L310 150 Z"/>
+              <rect class="ln" x="150" y="40" width="220" height="80" rx="3"/>
+              <text x="260" y="88" text-anchor="middle" fill="#F6F1E7" font-family="Cormorant Garamond, Georgia, serif" font-size="26" font-weight="600" letter-spacing="3">FORUM</text>
+              <path class="ln" d="M110 150 H410"/>
+              <path class="ln" d="M246 150 V128 H274 V150"/>
+              <circle class="head speaker-h" cx="260" cy="116" r="8"/>
+              <g class="crowd">
+                <circle class="head" cx="70" cy="178" r="9"/><circle class="head" cx="110" cy="178" r="9"/><circle class="head" cx="150" cy="178" r="9"/><circle class="head" cx="190" cy="178" r="9"/><circle class="head" cx="230" cy="178" r="9"/><circle class="head" cx="270" cy="178" r="9"/><circle class="head" cx="310" cy="178" r="9"/><circle class="head" cx="350" cy="178" r="9"/><circle class="head" cx="390" cy="178" r="9"/><circle class="head" cx="430" cy="178" r="9"/><circle class="head" cx="470" cy="178" r="9"/>
+                <circle class="head" cx="50" cy="210" r="10"/><circle class="head" cx="92" cy="210" r="10"/><circle class="head" cx="134" cy="210" r="10"/><circle class="head" cx="176" cy="210" r="10"/><circle class="head" cx="218" cy="210" r="10"/><circle class="head" cx="260" cy="210" r="10"/><circle class="head" cx="302" cy="210" r="10"/><circle class="head" cx="344" cy="210" r="10"/><circle class="head" cx="386" cy="210" r="10"/><circle class="head" cx="428" cy="210" r="10"/><circle class="head" cx="470" cy="210" r="10"/>
+              </g>
+            </svg>
+          </div>
+          <div class="fbody">
+            <span class="soon"><i></i>Coming soon</span>
+            <span class="freq">Evento speciale · Conferenza</span>
+            <h3>OSM Business Forum</h3>
+            <p>La grande conferenza del Club: tanti imprenditori nella stessa sala, più relatori sul palco, contenuti, confronto e relazioni. Date e dettagli in arrivo.</p>
+            <div class="rows"><div><span>Tanti imprenditori, una sola sala</span></div><div><span>Più relatori sul palco</span></div><div><span>Date e programma in arrivo</span></div></div>
           </div>
         </article>
       </div>
@@ -957,11 +1008,11 @@ var EVENTI = [
   { data: '2027-01-19', formato: 'webinar', nome: 'Webinar',         tema: '', titolo: '' },
   { data: '2027-01-25', formato: 'day',     nome: 'Business Monday', tema: '', titolo: '' },
   { data: '2027-02-01', formato: 'webinar', nome: 'Webinar',         tema: '', titolo: '' },
-  { data: '2027-02-08', formato: 'day',     nome: 'Business Monday', tema: '', titolo: '' },
+  { data: '2027-02-05', formato: 'show',    nome: 'Business Show AI Edition', tema: 'Intelligenza Artificiale', titolo: "La serata degli imprenditori del Club dedicata all'intelligenza artificiale, con Andrea Turrini.", dove: 'Relais Villa Valfiore · San Lazzaro di Savena (BO) · dalle 18:00', pagina: 'https://osm-business-club.github.io/osm-business-club-bologna/business-show-ai.html' },
+  { data: '2027-02-08', formato: 'day',    nome: 'Business Monday', tema: '', titolo: '' },
   { data: '2027-02-11', formato: 'webinar', nome: 'Webinar',         tema: '', titolo: '' },
   { data: '2027-02-22', formato: 'day',     nome: 'Business Monday', tema: '', titolo: '' },
   { data: '2027-03-01', formato: 'webinar', nome: 'Webinar',         tema: '', titolo: '' },
-  { data: '2027-03-05', formato: 'show',    nome: 'Business Show',   tema: '', titolo: '', dove: 'Cena · Luogo e dettagli in arrivo' },
   { data: '2027-03-08', formato: 'day',     nome: 'Business Monday', tema: '', titolo: '' },
   { data: '2027-03-16', formato: 'webinar', nome: 'Webinar',         tema: '', titolo: '' },
   { data: '2027-03-22', formato: 'day',     nome: 'Business Monday', tema: '', titolo: '' },
@@ -1081,7 +1132,7 @@ function renderRange() {
 function rigaIncontro(e, i) {
   var d = parseData(e.data), apri, chiudi = '</a>', azione;
   if (e.formato === 'dinner') { apri = '<div class="ag-row"'; chiudi = '</div>'; azione = '<span class="ag-go inv">Su invito</span>'; }
-  else if (e.formato === 'show' && e.pagina) { apri = '<a class="ag-row" href="' + esc(e.pagina) + '"'; azione = '<span class="ag-go">Scopri e iscriviti</span>'; }
+  else if ((e.formato === 'show' || e.formato === 'workshop') && e.pagina) { apri = '<a class="ag-row" href="' + esc(e.pagina) + '"'; azione = '<span class="ag-go">Scopri e iscriviti</span>'; }
   else if (e.formato === 'show') { apri = '<div class="ag-row"'; chiudi = '</div>'; azione = '<span class="ag-go inv">Dettagli in arrivo</span>'; }
   else if (iscrivibile(e)) { apri = '<a class="ag-row" href="#iscriviti" data-iscrivi="' + esc(e.data) + '"'; azione = '<span class="ag-go">Iscriviti</span>'; }
   else { apri = '<a class="ag-row soon" href="#iscriviti" data-avvisami="1"'; azione = '<span class="ag-go inv">Iscrizioni dal ' + dataBreve(dataApertura(e)) + '</span>'; }

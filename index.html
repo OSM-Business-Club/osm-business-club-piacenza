@@ -900,7 +900,7 @@
         <h2>Posti limitati, poche regole semplici.</h2>
         <p class="lead">Si entra su invito o su candidatura. Compila il modulo: ricevi subito via email la conferma del tuo posto.</p>
         <ol class="howto">
-          <li><b>01</b><div><strong>Le iscrizioni aprono</strong><span>Tre settimane prima di ogni incontro.</span></div></li>
+          <li><b>01</b><div><strong>Le iscrizioni sono già aperte</strong><span>Puoi prenotarti fin da subito a qualsiasi incontro in calendario.</span></div></li>
           <li><b>02</b><div><strong>Ricevi la conferma</strong><span>Arriva subito via email, con tutti i dettagli. I posti sono limitati: vale l'ordine di iscrizione.</span></div></li>
           <li><b>03</b><div><strong>Arrivi a Villa Costanza</strong><span>Hotel &amp; Gourmet Restaurant, Pontenure. Accoglienza alle 16:00, formazione dalle 16:30.</span></div></li>
           <li><b>04</b><div><strong>Resti per l'aperitivo</strong><span>Networking libero con gli altri imprenditori del Club.</span></div></li>
@@ -998,7 +998,7 @@
    nome: come appare (es. "Business Monday") · tema: tema del mese
    titolo: il titolo dell'incontro (se vuoto compare "Tema in arrivo")
    dove: facoltativo, sostituisce luogo e orario standard (vedi DOVE più sotto)
-   Le iscrizioni si aprono da sole 3 settimane prima di ogni incontro (APERTURA_GIORNI).
+   Iscrizioni: dal 2026-12-05 aperte da subito a tutti gli incontri in calendario (APERTURA_GIORNI = 0; con 21 tornano a 3 settimane prima).
    Gli incontri passati spariscono da soli dal sito.
    ===================================================================== */
 var EVENTI = [
@@ -1090,7 +1090,7 @@ var MESI_BREVI = ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','N
 var GIORNI = ['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
 var GIORNI_LUNGHI = ['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
 var DOVE = { day: 'Villa Costanza · 16:30–18:30', webinar: 'Online · 18:30–19:30', dinner: 'Solo su invito personale', show: 'Cena · Dettagli in arrivo' };
-var APERTURA_GIORNI = 21;   // le iscrizioni a un incontro si aprono 3 settimane prima
+var APERTURA_GIORNI = 0;    // 0 = iscrizioni aperte da subito a tutti gli incontri (richiesta di Lorenzo, 2026-12-05); 21 = 3 settimane prima
 
 //@@CALENDARIO-INIZIO (vista a mesi: stesso codice nei siti di Bologna e Piacenza)
 function parseData(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
@@ -1106,7 +1106,7 @@ function titoloDi(e) {
 function luogoDi(e) { return e.dove || DOVE[e.formato]; }
 function etichetta(e) { var d = parseData(e.data); return GIORNI[d.getDay()] + ' ' + d.getDate() + ' ' + MESI[d.getMonth()].toLowerCase() + ' · ' + e.nome + ' · ' + titoloDi(e); }
 function dataApertura(e) { var d = parseData(e.data); d.setDate(d.getDate() - APERTURA_GIORNI); return d; }
-function iscrivibile(e) { return (e.formato === 'day' || e.formato === 'webinar') && dataApertura(e) <= oggi(); }
+function iscrivibile(e) { return (e.formato === 'day' || e.formato === 'webinar') && (!APERTURA_GIORNI || dataApertura(e) <= oggi()); }
 function dataBreve(d) { return d.getDate() + ' ' + MESI_BREVI[d.getMonth()].toLowerCase(); }
 function chiaveMese(d) { return d.getFullYear() + '-' + d.getMonth(); }
 
@@ -1174,7 +1174,7 @@ function renderCal() {
   var delMese = lista.filter(function (e) { return chiaveMese(parseData(e.data)) === meseScelto; });
   var m0 = mesi[idx];
   html += '<div class="agenda"><h3 class="ag-month">' + MESI[m0.m] + ' ' + m0.y + '</h3>' + delMese.map(rigaIncontro).join('') + '</div>';
-  html += '<p class="cal-note">Le iscrizioni a ogni incontro si aprono tre settimane prima. Le tematiche vengono pubblicate man mano.</p>';
+  html += '<p class="cal-note">' + (APERTURA_GIORNI ? 'Le iscrizioni a ogni incontro si aprono tre settimane prima.' : 'Puoi iscriverti fin da subito a qualsiasi incontro in calendario.') + ' Le tematiche vengono pubblicate man mano.</p>';
   box.innerHTML = html;
   var sel = box.querySelector('.mchip[aria-pressed="true"]');
   if (sel) { var c = box.querySelector('.mchips'); c.scrollLeft = sel.offsetLeft - c.offsetLeft - (c.clientWidth - sel.offsetWidth) / 2; }

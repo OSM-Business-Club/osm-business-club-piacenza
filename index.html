@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OSM Business Club Piacenza</title>
-<meta name="description" content="Il club degli imprenditori del territorio: Business Day, webinar e Business Dinner a Piacenza. Formazione, confronto e relazioni tra titolari d'azienda.">
+<meta name="description" content="Il club degli imprenditori del territorio: Business Day, webinar e Business Show a Piacenza. Formazione, confronto e relazioni tra titolari d'azienda.">
 <link rel="canonical" href="https://osm-business-club.github.io/osm-business-club-piacenza/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="OSM Business Club Piacenza">
 <meta property="og:title" content="OSM Business Club Piacenza">
-<meta property="og:description" content="Il club degli imprenditori del territorio: Business Day, webinar e Business Dinner a Piacenza.">
+<meta property="og:description" content="Il club degli imprenditori del territorio: Business Day, webinar e Business Show a Piacenza.">
 <meta property="og:url" content="https://osm-business-club.github.io/osm-business-club-piacenza/">
 <meta property="og:image" content="https://osm-business-club.github.io/osm-business-club-piacenza/anteprima-condivisione.png">
 <meta property="og:image:width" content="1200">
@@ -665,7 +665,7 @@
         <div class="card dark">
           <span class="tag">È</span>
           <h3>Il luogo della relazione</h3>
-          <p>Eventi in sala, webinar, cene riservate e networking: un ambiente in cui vale la pena entrare anche solo per il confronto con altri titolari.</p>
+          <p>Eventi in sala, webinar, serate con cena e networking: un ambiente in cui vale la pena entrare anche solo per il confronto con altri titolari.</p>
         </div>
         <div class="card">
           <span class="tag">Non è</span>
@@ -707,7 +707,7 @@
     <div class="wrap">
       <p class="eyebrow">I formati</p>
       <h2>Cinque modi di vivere il Club.</h2>
-      <p class="lead">Ogni incontro ha uno scopo diverso: dalla formazione in sala al confronto riservato a pochi.</p>
+      <p class="lead">Ogni incontro ha uno scopo diverso: dalla formazione in sala alla serata con cena.</p>
       <div class="fgrid">
         <article class="fcard">
           <span class="num" aria-hidden="true">01</span>
@@ -765,10 +765,10 @@
             </svg>
           </div>
           <div class="fbody">
-            <span class="freq">1 volta a trimestre · Su invito</span>
-            <h3>Business Dinner</h3>
-            <p>Un tavolo ristretto, pochi titolari, un solo tema. Il momento più riservato del Club, solo su invito personale.</p>
-            <div class="rows"><div><span>Pochi posti</span></div><div><span>Solo su invito personale</span></div></div>
+            <span class="freq">Evento speciale · Su iscrizione</span>
+            <h3>Business Show</h3>
+            <p>La serata degli imprenditori del Club: ospiti, confronto e una cena insieme agli altri titolari, in una location scelta per l'occasione.</p>
+            <div class="rows"><div><span>Ospiti, cena e networking</span></div><div><span>Su iscrizione</span></div></div>
           </div>
         </article>
         <article class="fcard">
@@ -994,7 +994,7 @@
 <script>
 /* =====================================================================
    CALENDARIO — per aggiornarlo modifica solo questa lista.
-   data: AAAA-MM-GG · formato: "day" (evento in presenza) | "webinar" | "show" (Business Show, cena) | "dinner"
+   data: AAAA-MM-GG · formato: "day" (evento in presenza) | "webinar" | "show" (Business Show, cena)
    nome: come appare (es. "Business Monday") · tema: tema del mese
    titolo: il titolo dell'incontro (se vuoto compare "Tema in arrivo")
    dove: facoltativo, sostituisce luogo e orario standard (vedi DOVE più sotto)
@@ -1072,9 +1072,10 @@ var CLUB = [
 ];
 
 /* =====================================================================
-   ISCRIZIONI — le richieste arrivano via email a l.gorgo@osmpartnerbologna.it
-   (servizio Web3Forms, stessa chiave del sito di Bologna; l'oggetto della mail
-   dice "Piacenza" per distinguerle). Incollare qui la chiave ricevuta da web3forms.com
+   ISCRIZIONI DI RISERVA (Web3Forms): usate SOLO se lo script Google non risponde.
+   La chiave attuale è quella di Bologna.
+   DA FARE (2026-12-09): creare su web3forms.com una chiave con la casella del Club di Piacenza
+   (la chiave arriva a quella casella) e incollarla qui al posto di quella attuale.
    ===================================================================== */
 var WEB3FORMS_KEY = 'a3fa3367-8427-4e0c-8e6a-5fdefbdc670d';
 
@@ -1089,7 +1090,7 @@ var MESI = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Ag
 var MESI_BREVI = ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
 var GIORNI = ['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
 var GIORNI_LUNGHI = ['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
-var DOVE = { day: 'Villa Costanza · 16:30–18:30', webinar: 'Online · 18:30–19:30', dinner: 'Solo su invito personale', show: 'Cena · Dettagli in arrivo' };
+var DOVE = { day: 'Villa Costanza · 16:30–18:30', webinar: 'Online · 18:30–19:30', show: 'Cena · Dettagli in arrivo' };
 var APERTURA_GIORNI = 0;    // 0 = iscrizioni aperte da subito a tutti gli incontri (richiesta di Lorenzo, 2026-12-05); 21 = 3 settimane prima
 
 //@@CALENDARIO-INIZIO (vista a mesi: stesso codice nei siti di Bologna e Piacenza)
@@ -1135,8 +1136,7 @@ function renderRange() {
 
 function rigaIncontro(e, i) {
   var d = parseData(e.data), apri, chiudi = '</a>', azione;
-  if (e.formato === 'dinner') { apri = '<div class="ag-row"'; chiudi = '</div>'; azione = '<span class="ag-go inv">Su invito</span>'; }
-  else if ((e.formato === 'show' || e.formato === 'workshop') && e.pagina) { apri = '<a class="ag-row" href="' + esc(e.pagina) + '"'; azione = '<span class="ag-go">Scopri e iscriviti</span>'; }
+  if ((e.formato === 'show' || e.formato === 'workshop') && e.pagina) { apri = '<a class="ag-row" href="' + esc(e.pagina) + '"'; azione = '<span class="ag-go">Scopri e iscriviti</span>'; }
   else if (e.formato === 'show') { apri = '<div class="ag-row"'; chiudi = '</div>'; azione = '<span class="ag-go inv">Dettagli in arrivo</span>'; }
   else if (iscrivibile(e)) { apri = '<a class="ag-row" href="#iscriviti" data-iscrivi="' + esc(e.data) + '"'; azione = '<span class="ag-go">Iscriviti</span>'; }
   else { apri = '<a class="ag-row soon" href="#iscriviti" data-avvisami="1"'; azione = '<span class="ag-go inv">Iscrizioni dal ' + dataBreve(dataApertura(e)) + '</span>'; }
